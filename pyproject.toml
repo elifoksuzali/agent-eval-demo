@@ -1,0 +1,26 @@
+[project]
+name = "agent-eval-demo"
+version = "0.1.0"
+description = "AI ajan kalite & observability demo (OrbisLabs ilan maddeleri)"
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2",
+    "pyyaml>=6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-timeout>=2"]
+
+[tool.pytest.ini_options]
+# Madde 3: flaky testleri engellemek için her test 30 sn'de timeout.
+addopts = "-q --strict-markers"
+timeout = 30
+markers = [
+    "golden: golden dataset üzerinden koşan regresyon testi",
+    "guardrail: girdi/çıktı koruma testi",
+    "judge: LLM-as-judge gerektiren test (yavaş)",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"

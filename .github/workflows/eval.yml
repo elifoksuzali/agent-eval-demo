@@ -1,0 +1,32 @@
+# Madde 6 — Eval sonuçlarını CI/CD'ye bağlamak.
+# Her PR'da: testler + quality gate koşar. Gate exit!=0 ise merge BLOKLANIR.
+name: agent-eval
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+
+      - name: Kurulum
+        run: pip install -e ".[dev]"
+
+      # 1) Unit + golden + guardrail testleri (madde 3/4/5)
+      - name: Testler
+        run: pytest -q
+
+      # 2) Quality Gate (madde 1) — eşik tutmazsa exit 1 → job kırmızı → merge yok
+      - name: Quality Gate
+        run: python -m src.evals.quality_gate
+
+      # 3) Gate geçtiyse, sürümü etiketle/promote et (madde 7 ile entegre olur)
+      - name: Promote (sadece main)
+        if: github.ref == 'refs/heads/main'
+        run: echo "gate geçti → registry.promote(...) burada çağrılır"
