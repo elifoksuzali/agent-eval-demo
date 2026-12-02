@@ -1,6 +1,6 @@
 # agent-eval-demo
 
-
+Bir AI ajan platformu ilanındaki 9 maddenin her birini çalışan koda döken mini bir
 "AI Ajan Kalite & Observability" platformu. Örnek domain: **sigorta hasar ajanı**.
 
 ## İlan maddesi → dosya eşlemesi
