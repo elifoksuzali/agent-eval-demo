@@ -12,6 +12,8 @@ dependencies = [
 dev = ["pytest>=8", "pytest-timeout>=2"]
 
 [tool.pytest.ini_options]
+# Repo kökünü sys.path'e ekle: `import src` kurulumdan bağımsız çalışır (CI fix).
+pythonpath = ["."]
 # Madde 3: flaky testleri engellemek için her test 30 sn'de timeout.
 addopts = "-q --strict-markers"
 timeout = 30
@@ -24,3 +26,14 @@ markers = [
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+# Flat layout: `src` paketini ve alt paketlerini açıkça bildir (auto-discovery flaky).
+packages = [
+    "src",
+    "src.agents",
+    "src.evals",
+    "src.guardrails",
+    "src.observability",
+    "src.versioning",
+]
